@@ -3,7 +3,7 @@
 'use strict';
 var PD = window.PD, esc = PD.esc, svc = PD.svc, $ = PD.$;
 
-function band(t) { return '<div class="msband"><span class="mslogo">' + PD.icon('pill') + '</span><b>' + esc(t || 'Medismart') + '</b></div>'; }
+function band(t) { return '<div class="msband"><span class="mslogo">' + PD.icon('pill') + '</span><b>' + esc(t || 'Arogya Bharti') + '</b></div>'; }
 function field(label, inner, cls) { return '<div class="pf ' + (cls || '') + '"><label>' + label + '</label>' + inner + '</div>'; }
 function badge(s) { var c = { Pending: 'warn', Approved: 'ok', 'Partly approved': 'info', Rejected: 'bad', Cancelled: '', Received: 'ok', 'Received (short)': 'warn', 'In transit': 'info' }[s] || ''; return '<span class="badge ' + c + '">' + esc(s) + '</span>'; }
 function download(name, obj) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -89,7 +89,7 @@ PD.views.receive = { render: function (host, arg) {
   if (scn) scn.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return; e.preventDefault(); var txt = scn.value; scn.value = ''; var fb = $('#fb', host); if (!txt.trim() || !d) return;
     function say(ok, m) { fb.innerHTML = '<span style="color:' + (ok ? '#2e8b57' : '#c62828') + '">' + (ok ? '✔ ' : '✖ ') + esc(m) + '</span>'; }
-    var st = svc.parseStrip(txt); if (!st) { say(false, 'Not a Medismart strip barcode'); return; }
+    var st = svc.parseStrip(txt); if (!st) { say(false, 'Not an Arogya Bharti strip barcode'); return; }
     var idx = st.unknown ? d.lines.findIndex(function (l) { return l.serials && l.serials.indexOf(st.serial) >= 0; }) : d.lines.findIndex(function (l) { var it = svc.item(l.itemId); return it.name.toLowerCase() === String(st.name).toLowerCase() && l.batchNo === st.batchNo; });
     if (idx < 0) { say(false, st.serial + ' is not in this dispatch'); return; }
     st.name = svc.itemName(d.lines[idx].itemId); st.batchNo = d.lines[idx].batchNo;
@@ -158,7 +158,7 @@ PD.views.whreturn = { render: function (host) {
   scn.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return; e.preventDefault(); var txt = scn.value; scn.value = ''; if (!txt.trim()) return; var fb = $('#fb', host);
     function say(ok, m) { fb.innerHTML = '<span style="color:' + (ok ? '#2e8b57' : '#c62828') + '">' + (ok ? '✔ ' : '✖ ') + esc(m) + '</span>'; }
-    var st = svc.parseStrip(txt); if (!st) { say(false, 'Not a Medismart strip barcode'); return; }
+    var st = svc.parseStrip(txt); if (!st) { say(false, 'Not an Arogya Bharti strip barcode'); return; }
     if (st.unknown) { say(false, st.serial + ' was not found in any dispatch received here. Use "add without a label" below.'); return; }
     if (d.returnedSerials[st.serial]) { say(false, st.serial + ' was already returned (' + d.returnedSerials[st.serial] + ')'); return; }
     if (rows.some(function (r) { return r.serials.indexOf(st.serial) >= 0; })) { say(false, st.serial + ' already scanned'); return; }

@@ -95,7 +95,7 @@ var TOOLS = [
   ['Stock (F5)', 'box', 'stock', '#8a5a2b'], ['Expiry watch', 'clock', 'expiry:watch', '#d9534f'], ['Reports (F7)', 'report', 'reports', '#1e88a8'], ['Cash register', 'book', 'cashreg', '#c77d00'], '|',
   ['Settings', 'gear', 'settings', '#666'], ['Log out', 'lock', 'logout', '#7a8a2e']
 ];
-var TITLES = {}; NAV.forEach(function (g) { g[1].forEach(function (i) { TITLES[i[0]] = i[1]; }); }); TITLES.home = 'Medismart'; TITLES.shelves = 'Shelves'; TITLES.whreturn = 'Return to Warehouse'; TITLES.cashreg = 'Cash Register'; TITLES.itemsimport = 'Import Item List'; TITLES.dnote = 'Delivery Note'; TITLES.batchedit = 'Batch Edit'; TITLES.expclaim = 'ExpiryClaim'; TITLES.itemdlg = 'Item'; TITLES.acctdlg = 'Account Details'; TITLES.request = 'Stock Request'; TITLES.reqlist = 'Request List'; TITLES.receive = 'Receive Stock'; TITLES.attendance = 'Attendance'; TITLES.custhist = 'Customer History';
+var TITLES = {}; NAV.forEach(function (g) { g[1].forEach(function (i) { TITLES[i[0]] = i[1]; }); }); TITLES.home = 'Arogya Bharti'; TITLES.shelves = 'Shelves'; TITLES.whreturn = 'Return to Warehouse'; TITLES.cashreg = 'Cash Register'; TITLES.itemsimport = 'Import Item List'; TITLES.dnote = 'Delivery Note'; TITLES.batchedit = 'Batch Edit'; TITLES.expclaim = 'ExpiryClaim'; TITLES.itemdlg = 'Item'; TITLES.acctdlg = 'Account Details'; TITLES.request = 'Stock Request'; TITLES.reqlist = 'Request List'; TITLES.receive = 'Receive Stock'; TITLES.attendance = 'Attendance'; TITLES.custhist = 'Customer History';
 var RIGHT = { books: 'accounts', shoppnl: 'reports', fastmoving: 'reports', dnote: 'orders', batchedit: 'stock', expclaim: 'expiry', itemdlg: 'masters', acctdlg: 'accounts', shelves: 'stock', itemsimport: 'requests', whreturn: 'requests', cashreg: 'attendance', request: 'requests', reqlist: 'requests', receive: 'requests', custhist: 'billing', nodisc: 'masters', autoprop: 'requests' };
 var wins = [], cur = 'home', docks = { items: false, mfrs: false, sups: false, msg: true }, ui = { toolbar: true, status: true };
 PD.go = function (route, arg) { openWin(route, arg); };
@@ -130,7 +130,7 @@ function act(a) {
   if (a === 'closecur') return cur === 'home' ? 0 : closeWin(cur);
   if (a === 'closeall') { wins = []; cur = 'home'; return renderWin(); }
   if (a === 'closeother') { wins = wins.filter(function (w) { return w.key === cur; }); return renderWin(); }
-  if (a === 'about') return PD.modal({ title: 'About Medismart', size: 'sm', body: '<p><b>Medismart</b> - pharmacy billing, stock keeping &amp; accounting.</p><p class="mut">Data is saved online (Firebase) and shared with the warehouse automatically.</p>', foot: [{ label: 'OK', cls: 'p' }] });
+  if (a === 'about') return PD.modal({ title: 'About Arogya Bharti', size: 'sm', body: '<p><b>Arogya Bharti</b> - pharmacy billing, stock keeping &amp; accounting.</p><p class="mut">Data is saved online (Firebase) and shared with the warehouse automatically.</p>', foot: [{ label: 'OK', cls: 'p' }] });
   if (a === 'save') { var b = $('#view .btn.p:not(:disabled)'); return b && b.click(); }
   if (a === 'clear') { var w = wins.find(function (x) { return x.key === cur; }); if (w) { w.arg = { fresh: 1, tab: w.arg && w.arg.tab }; renderWin(); } return; }
   if ((m = /^nav:(-?1)$/.exec(a))) { var ks = ['home'].concat(wins.map(function (w) { return w.key; })), i = ks.indexOf(cur); cur = ks[(i + (+m[1]) + ks.length) % ks.length]; return renderWin(); }

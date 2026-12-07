@@ -59,9 +59,9 @@ PD.views.billing = { render: function (host, arg) {
   if (arg && arg.recalled) { cart = arg.recalled.cart; meta = Object.assign(meta, arg.recalled.meta); }
   else if (!(arg && arg.fresh) && PD.billState[tab]) { cart = PD.billState[tab].cart; meta = PD.billState[tab].meta; }
   function again(a) { delete PD.billState[tab]; PD.views.billing.render(host, Object.assign({ tab: tab, fresh: 1 }, a || {})); }
-  var shopN = (D.shop && D.shop.name) || 'Medismart', fyA = new Date().getMonth() >= 3 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+  var shopN = (D.shop && D.shop.name) || 'Arogya Bharti', fyA = new Date().getMonth() >= 3 ? new Date().getFullYear() : new Date().getFullYear() - 1;
   host.innerHTML = '<div class="msw ssw">' +
-    '<div class="sband"><b class="sb1">&#10010; Medismart</b><span class="sb2">' + esc(shopN) + '</span><span class="sb3">01/04/' + fyA + ' &nbsp;TO&nbsp; 31/03/' + (fyA + 1) + '</span><span class="sb4">Login &nbsp; ' + esc(PD.user.name) + '</span></div>' +
+    '<div class="sband"><b class="sb1">&#10010; Arogya Bharti</b><span class="sb2">' + esc(shopN) + '</span><span class="sb3">01/04/' + fyA + ' &nbsp;TO&nbsp; 31/03/' + (fyA + 1) + '</span><span class="sb4">Login &nbsp; ' + esc(PD.user.name) + '</span></div>' +
     '<div class="stitle"><span>SALE</span><span id="ser">A</span><span>Gst</span></div>' +
     '<div class="shead"><label>VrNo:</label><input class="in" id="bno" readonly style="width:130px"><label>Date</label><input class="in" id="bdate" readonly value="' + PD.fmtDate(PD.today()) + '" style="width:130px"><label>BillNo</label><input class="in" id="bno2" readonly style="width:130px"><span class="sp"></span>' +
     '<button class="mb" id="newtab" title="Open another Sales Bill tab (F6)">&#10133; New bill tab</button><button class="mb" id="hold">&#9208; Stand by</button><button class="mb" id="holds">Held (<span id="hn">0</span>)</button><button class="mb" id="prev">&#9664;</button><button class="mb" id="disp">Display</button><button class="mb" id="next">&#9654;</button></div>' +
@@ -252,7 +252,7 @@ PD.views.billing = { render: function (host, arg) {
   $('#wa', host).onclick = function () {
     var b = latestBill(); if (!b) { PD.toast('Save a bill first, then press WhatsApp'); return; }
     var c = b.customerId ? svc.customer(b.customerId) : null, ph = String((c && c.phone) || '').replace(/[^0-9]/g, ''); if (ph.length === 10) ph = '91' + ph;
-    var txt = (D.shop.name || 'Medismart') + '\nBill ' + b.no + ' (' + PD.fmtDate(b.date) + ')\n' + b.lines.map(function (l) { return l.name + ' x ' + PD.qty(l.qty) + ' = ' + PD.n2(l.amount); }).join('\n') + '\nTotal: ' + PD.n2(b.total) + '\n' + (D.shop.footer || 'Thank you!');
+    var txt = (D.shop.name || 'Arogya Bharti') + '\nBill ' + b.no + ' (' + PD.fmtDate(b.date) + ')\n' + b.lines.map(function (l) { return l.name + ' x ' + PD.qty(l.qty) + ' = ' + PD.n2(l.amount); }).join('\n') + '\nTotal: ' + PD.n2(b.total) + '\n' + (D.shop.footer || 'Thank you!');
     window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(txt), '_blank');
   };
 
