@@ -31,7 +31,7 @@ PD.peopleView = function (el) {
       { k: 'role', label: 'Role', fmt: function (v) { return '<span class="badge ' + (v === 'Admin' ? 'brand' : '') + '">' + v + '</span>'; } },
       { k: 'rights', label: 'Access', raw: function (r) { return r.role === 'Admin' ? 'Everything' : PD.RIGHTS.filter(function (x) { return r.rights && r.rights[x[0]]; }).map(function (x) { return x[1]; }).join(', '); }, fmt: function (v, r) { return '<small class="mut">' + esc(r.role === 'Admin' ? 'Everything' : PD.RIGHTS.filter(function (x) { return r.rights && r.rights[x[0]]; }).map(function (x) { return x[1]; }).join(', ')) + '</small>'; } },
       { k: 'active', label: 'Status', fmt: function (v) { return v === false ? '<span class="badge bad">switched off</span>' : '<span class="badge ok">active</span>'; } }],
-      rows: rows, note: 'Each person signs in with their own username + password on any computer or phone. Forgot a password? Switch that login off and make a new one (or they change it themselves from File → Change My Password).' }; },
+      rows: rows, note: 'Each person signs in with their own username + password on any computer or phone. Forgot a password? Open the login and type a new password (or they change it themselves from File → Change My Password).' }; },
       drill: admin ? function (r) { edit(r); } : null });
     PD.$('#r-act', el).insertAdjacentHTML('afterbegin', (admin ? '<button class="btn p sm" id="nu">' + PD.icon('plus') + 'Add staff login</button>' : '') + '<button class="btn sm" id="cp">' + PD.icon('lock') + 'Change my password</button>');
     if ($('#nu', el)) $('#nu', el).onclick = function () { edit(null); };
@@ -39,7 +39,7 @@ PD.peopleView = function (el) {
     function rightsBox(cur) { return '<h4 style="margin:16px 0 8px">What can this person open?</h4><div class="form c3" id="rg">' + PD.RIGHTS.map(function (r) { return '<label class="chk"><input type="checkbox" data-rt="' + r[0] + '"' + (cur.rights && cur.rights[r[0]] ? ' checked' : '') + '> ' + esc(r[1]) + '</label>'; }).join('') + '</div>'; }
     function edit(u) {
       var isNew = !u, isAdm = u && u.role === 'Admin';
-      var f = [{ k: 'name', label: 'Full name', req: true }].concat(isNew ? [{ k: 'username', label: 'Username (small letters, no spaces)', req: true }, { k: 'pass', label: 'Password (6+ characters)', type: 'password', req: true }] : [{ k: 'username', label: 'Username', readonly: true }]).concat(isAdm ? [] : [{ k: 'active', label: 'Login switched on', type: 'checkbox' }]);
+      var f = [{ k: 'name', label: 'Full name', req: true }].concat(isNew ? [{ k: 'username', label: 'Username (small letters, no spaces)', req: true }, { k: 'pass', label: 'Password (6+ characters)', type: 'password', req: true }] : [{ k: 'username', label: 'Username', readonly: true }, { k: 'newpass', label: 'New password (leave empty to keep the old one)', type: 'password' }]).concat(isAdm ? [] : [{ k: 'active', label: 'Login switched on', type: 'checkbox' }]);
       var cur = u || { role: 'Staff', active: true, rights: { dashboard: true, billing: true, salesret: true, explore: true } };
       PD.modal({ title: isNew ? 'Add staff login' : 'Edit ' + u.name, size: 'lg', body: PD.formHTML(f, Object.assign({}, cur, { pass: '' })) + (isAdm ? '<p class="hint">Admins can open everything. Only the warehouse admin can change an admin login.</p>' : rightsBox(cur)), foot: [{ label: 'Cancel' }, { label: isNew ? 'Create login' : 'Save', cls: 'p', keep: true, fn: function (api, btn) {
         try {
@@ -47,7 +47,7 @@ PD.peopleView = function (el) {
           if (u && u.id === me.id && v.active === false) throw new Error('You cannot switch off your own login');
           busy(btn, true);
           var job = isNew ? C.createUser({ username: v.username, password: v.pass, name: v.name, app: APP, role: 'Staff', shopId: C.shopId, rights: rights })
-            : C.updateUser(u.id, isAdm ? { name: v.name } : { name: v.name, rights: rights, active: v.active !== false });
+            : C.updateUser(u.id, isAdm ? { name: v.name } : { name: v.name, rights: rights, active: v.active !== false }).then(function () { return v.newpass ? C.resetPassword(u.id, v.newpass) : null; });
           job.then(function () { PD.log(isNew ? 'Login created' : 'Login changed', isNew ? v.username : u.username); PD.toast(isNew ? 'Login created: ' + String(v.username).toLowerCase() : 'Saved', 'ok'); api.close(); PD.peopleView(el); }, function (e) { busy(btn, false); PD.err(e); });
         } catch (e) { PD.err(e); }
         return false;
